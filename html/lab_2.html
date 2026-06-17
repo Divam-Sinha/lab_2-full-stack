@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Management System</title>
+    <link rel="stylesheet" href="/lab_2/css/lab_2.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>Fit Gym</h2>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Members</a></li>
+            <li><a href="#">Plans</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Gym Management System</h1>
+        <p>Manage Members and Fitness Plans</p>
+
+        <a href="#popup">Join Now</a>
+    </section>
+
+    <!-- Flexbox -->
+    <section class="plans">
+
+        <div class="card">
+            <h3>Basic Plan</h3>
+            <p>₹1000 / Month</p>
+        </div>
+
+        <div class="card">
+            <h3>Standard Plan</h3>
+            <p>₹2000 / Month</p>
+        </div>
+
+        <div class="card">
+            <h3>Premium Plan</h3>
+            <p>₹3000 / Month</p>
+        </div>
+
+    </section>
+
+    <!-- Grid Layout -->
+    <section class="facilities">
+
+        <div class="box">Cardio</div>
+        <div class="box">Weights</div>
+        <div class="box">Yoga</div>
+        <div class="box">Trainer</div>
+        <div class="box">Diet Plan</div>
+        <div class="box">Locker</div>
+
+    </section>
+
+    <!-- Geolocation API -->
+    <section class="api-section">
+
+        <h2>Find Gym Location</h2>
+
+        <button onclick="getLocation()">Get Location</button>
+
+        <p id="location"></p>
+
+    </section>
+
+    <!-- Local Storage API -->
+    <section class="api-section">
+
+        <h2>Save Member Name</h2>
+
+        <input type="text" id="member">
+
+        <button onclick="saveMember()">Save</button>
+
+        <button onclick="showMember()">Show</button>
+
+        <p id="memberResult"></p>
+
+    </section>
+
+    <!-- Drag and Drop API -->
+    <section class="api-section">
+
+        <h2>Workout Task</h2>
+
+        <div id="drag"
+             draggable="true"
+             ondragstart="drag(event)"
+             class="drag-box">
+             Push Ups
+        </div>
+
+        <div id="drop"
+             ondrop="drop(event)"
+             ondragover="allowDrop(event)"
+             class="drop-box">
+             Drop Here
+        </div>
+
+    </section>
+
+    <!-- Modal -->
+    <div id="popup" class="modal">
+
+        <div class="modal-content">
+
+            <h2>Welcome Member</h2>
+
+            <p>Thank you for joining Fit Gym.</p>
+
+            <a href="#">Close</a>
+
+        </div>
+
+    </div>
+
+<script>
+
+function getLocation()
+{
+    navigator.geolocation.getCurrentPosition(function(position)
+    {
+        document.getElementById("location").innerHTML =
+        "Latitude: " + position.coords.latitude +
+        "<br>Longitude: " + position.coords.longitude;
+    });
+}
+
+function saveMember()
+{
+    let name = document.getElementById("member").value;
+
+    localStorage.setItem("member",name);
+}
+
+function showMember()
+{
+    document.getElementById("memberResult").innerHTML =
+    localStorage.getItem("member");
+}
+
+function allowDrop(ev)
+{
+    ev.preventDefault();
+}
+
+function drag(ev)
+{
+    ev.dataTransfer.setData("text",ev.target.id);
+}
+
+function drop(ev)
+{
+    ev.preventDefault();
+
+    let data = ev.dataTransfer.getData("text");
+
+    ev.target.appendChild(document.getElementById(data));
+}
+
+</script>
+
+</body>
+</html>
